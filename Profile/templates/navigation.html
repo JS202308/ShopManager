@@ -1,0 +1,40 @@
+<nav class="main-nav">
+    <div class="nav-container">
+
+        <ul class="nav-left">
+            <li><a href="{% url 'index' %}">Головна сторінка</a></li>
+
+            {% if user.is_authenticated and user.is_staff %}
+                <li><a href="{% url 'products:add_category' %}">Додати категорію</a></li>
+                <li><a href="{% url 'products:add_product' %}">Додати товар</a></li>
+            {% endif %}
+
+            <li><a href="{% url 'cart:cart_detail' %}">Кошик</a></li>
+            <li><a href="{% url 'checkout:checkout' %}">Оформити замовлення</a></li>
+            <li><a href="{% url 'orders:order_list' %}">Мої замовлення</a></li>
+        </ul>
+
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                <div class="hamburger-wrapper">
+                    <input type="checkbox" id="menu-toggle" class="menu-checkbox" hidden />
+
+                    <label for="menu-toggle" class="hamburger-btn" aria-label="Меню">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </label>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="{% url 'add_address' %}">Додати адресу</a></li>
+                        <li><a href="{% url 'logout' %}">Вийти</a></li>
+                    </ul>
+                </div>
+            {% else %}
+                <a href="{% url 'login' %}" >Вхід</a>
+                <a href="{% url 'sign_up' %}" >Реєстрація</a>
+            {% endif %}
+        </div>
+
+    </div>
+</nav>

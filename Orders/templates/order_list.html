@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container my-5">
+    <h1 class="mb-4 fw-bold text-center">Мої замовлення</h1>
+
+    {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if orders %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for order in orders %}
+                <div class="col">
+                    <div class="card shadow-sm h-100 border-0 rounded-4 overflow-hidden">
+                        <div class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Замовлення №{{ order.id }}</h5>
+                            <span class="badge bg-light text-dark px-3 py-2">
+                                {{ order.create_at|date:"d.m.Y H:i" }}
+                            </span>
+                        </div>
+
+                        <div class="card-body">
+                            <p class="mb-2">
+                                <strong>Статус:</strong> 
+                                <span class="badge bg-{% if order.status == 'Не виконано' %}warning{% elif order.status == 'Виконано' %}success{% else %}secondary{% endif %} px-3 py-2">
+                                    {{ order.status }}
+                                </span>
+                            </p>
+
+                            {% if order.checkout and order.checkout.address %}
+                                <p class="mb-2">
+                                    <strong>Адреса доставки:</strong><br>
+                                    {{ order.checkout.address.city }}, {{ order.checkout.address.street }} {{ order.checkout.address.number }}
+                                    {% if order.checkout.address.default %}<small class="text-muted">(за замовчуванням)</small>{% endif %}
+                                </p>
+                            {% endif %}
+
+                            <p class="mb-3">
+                                <strong>Оплата:</strong> 
+                                {% if order.checkout and order.checkout.payment %}
+                                    <span class="text-success">Оплачено</span>
+                                {% else %}
+                                    <span class="text-danger">Очікує оплати</span>
+                                {% endif %}
+                            </p>
+
+                            <a href="{% url 'orders:order_detail' order_id=order.id %}" 
+                            class="btn btn-primary w-100">
+                                Переглянути деталі
+                            </a>
+                        </div>
+                        <div class="card-footer bg-light text-muted text-center small">
+                            Оновлено: {{ order.update_at|date:"d.m.Y H:i" }}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card text-center border-0 shadow-sm py-5 bg-light rounded-4">
+            <div class="card-body">
+                <i class="bi bi-bag-x display-1 text-muted mb-4"></i>
+                <h3 class="text-muted mb-3">У вас ще немає замовлень</h3>
+                <p class="lead text-muted mb-4">Зробіть покупку в кошику, щоб побачити історію</p>
+                <a href="{% url 'products:product_list' %}" class="btn btn-primary btn-lg px-5">
+                    Перейти до товарів
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

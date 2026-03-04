@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-info text-white text-center py-4">
+                    <h2 class="mb-0 fw-bold">Додати нову категорію</h2>
+                    <p class="mb-0 mt-2 opacity-75">Створіть категорію для ваших товарів</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold fs-5">
+                                Назва категорії <span class="text-danger">*</span>
+                            </label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.name.errors|join:" " }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="alert alert-light border mb-4">
+                            <small class="text-muted">
+                                Приклади: "Футболки", "Худі", "Аксесуари", "Лімітовані дропи", "Аніме", "Патріотична"
+                            </small>
+                        </div>
+
+                        <div class="d-grid gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                <i class="bi bi-plus-circle me-2"></i> Додати категорію
+                            </button>
+                            
+                            <a href="{% url 'products:product_list' %}" class="btn btn-outline-secondary btn-lg">
+                                Скасувати
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3 text-muted small">
+                    Після створення категорію можна буде призначати товарам у формі додавання/редагування товару
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

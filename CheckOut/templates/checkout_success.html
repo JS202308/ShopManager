@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container my-5 text-center">
+    <div class="card shadow-lg border-0 py-5">
+        <div class="card-body">
+            <i class="bi bi-check-circle-fill display-1 text-success mb-4"></i>
+            <h2 class="text-success mb-3">Замовлення успішно оформлено!</h2>
+            <p class="lead mb-4">Дякуємо за покупку. Ми зв'яжемося з вами для підтвердження.</p>
+
+            <div class="mb-4">
+                <h5>Номер замовлення: #{{ checkout.id }}</h5>
+                <p>Адреса: {{ checkout.address.city }}, {{ checkout.address.street }} {{ checkout.address.number }}</p>
+                <p>Статус оплати: {% if checkout.payment %}Оплачено{% else %}Очікує оплати{% endif %}</p>
+            </div>
+
+            <a href="{% url 'index' %}" class="btn btn-primary btn-lg px-5">
+                Продовжити покупки
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

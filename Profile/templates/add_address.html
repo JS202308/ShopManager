@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="mb-0">Додати нову адресу</h2>
+                </div>
+
+                <div class="card-body p-5">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Місто</label>
+                            {{ form.city }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Вулиця</label>
+                            {{ form.street }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Номер будинку</label>
+                            {{ form.number }}
+                        </div>
+
+                        <div class="mb-4 form-check">
+                            {{ form.default }}
+                            <label class="form-check-label" for="{{ form.default.id_for_label }}">
+                                Зробити адресою за замовчуванням
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100">
+                            Додати адресу
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+
+<section class="hero-banner position-relative text-white text-center">
+    <img src="{% static 'Phanт.jpg' %}"  
+        class="w-100" 
+        style="height: 400px; object-fit: cover;"> 
+    
+    <div class="position-absolute top-50 start-50 translate-middle text-shadow">
+        <!-- <h1 class="display-3 fw-bold mb-3">Мерч, який качає</h1> -->
+    </div>
+</section>
+
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Наші товари</h2>
+        
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3 g-md-4">
+            {% for product in products %}
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm product-card">
+                        {% if product.images.first %}
+                            <img src="{{ product.images.first.img.url }}" 
+                                class="card-img-top" 
+                                alt="{{ product.name }}"
+                                style="height: 240px; object-fit: cover;">
+                        {% else %}
+                            <div class="bg-secondary ratio ratio-1x1 d-flex align-items-center justify-content-center text-white">
+                                <span>немає фото</span>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="card-body text-center p-3">
+                            <h6 class="card-title mb-2 fw-semibold">
+                                {{ product.name|truncatewords:7 }}
+                            </h6>
+                            {% if product.price %}
+                                <p class="fw-bold text-dark mb-2">{{ product.price }} ₴</p>
+                            {% else %}
+                                <p class="text-muted mb-2">Ціна за запитом</p>
+                            {% endif %}
+                            <a href="{{ product.get_absolute_url }}" 
+                            class="btn btn-outline-dark btn-sm w-100">
+                                Детальніше
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center py-5">
+                    <p class="lead">Товарів поки що немає… скоро з'являться!</p>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

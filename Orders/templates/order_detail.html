@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container my-5">
+    <h1 class="mb-4">Замовлення #{{ order.id }}</h1>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h5>Статус: <span class="text-{% if order.status == 'Не виконано' %}warning{% else %}success{% endif %}">{{ order.status }}</span></h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Дата створення:</strong> {{ order.create_at|date:"d.m.Y H:i" }}</p>
+            <p><strong>Адреса доставки:</strong> {{ order.checkout.address.city }}, {{ order.checkout.address.street }} {{ order.checkout.address.number }}</p>
+            <p><strong>Оплата:</strong> {% if order.checkout.payment %}Оплачено{% else %}Очікує оплати{% endif %}</p>
+        </div>
+    </div>
+
+    <h4 class="mb-3">Товари в замовленні</h4>
+    {% if items %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Кількість</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.quantity }} шт.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">Товари відсутні</p>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{% url 'orders:order_list' %}" class="btn btn-secondary">
+            Назад до списку замовлень
+        </a>
+    </div>
+</div>
+
+{% endblock %}

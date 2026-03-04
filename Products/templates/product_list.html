@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4 text-center">Каталог товарів</h1>
+    
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for product in products %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    {% if product.images.first %}
+                        <img src="{{ product.images.first.img.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 280px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-light text-center p-5">Немає фото</div>
+                    {% endif %}
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        {% if product.price %}
+                            <p class="card-text fw-bold text-success">{{ product.price }} ₴</p>
+                        {% endif %}
+                        <a href="{{ product.get_absolute_url }}" class="btn btn-outline-primary">Детальніше</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-center lead">Товарів поки немає</p>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">« Попередня</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+                {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Наступна »</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}

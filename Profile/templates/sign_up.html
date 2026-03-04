@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <div class="card shadow-lg border-0 rounded-4 mt-5 overflow-hidden">
+        <div class="card-body p-5 p-md-5">
+
+          <div class="text-center mb-4">
+            <h1 class="fw-bold text-success">Реєстрація</h1>
+            <p class="text-muted">Створіть акаунт за 30 секунд</p>
+          </div>
+
+          <form method="post">
+            {% csrf_token %}
+
+            {% for field in form.visible_fields %}
+            <div class="mb-4">
+              {{ field.label_tag }}
+              <div class="input-group input-group-lg">
+                <span class="input-group-text">
+                  {% if field.name == 'username' %}<i class="bi bi-person"></i>{% endif %}
+                  {% if field.name == 'email' %}<i class="bi bi-envelope"></i>{% endif %}
+                  {% if 'password' in field.name %}<i class="bi bi-lock"></i>{% endif %}
+                </span>
+                {{ field }}
+              </div>
+              {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors|join:" " }}</div>
+              {% endif %}
+              {% if field.help_text %}
+                <small class="form-text text-muted">{{ field.help_text|safe }}</small>
+              {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mt-3">
+              Зареєструватися
+            </button>
+          </form>
+
+          <div class="text-center mt-4">
+            <p class="text-muted">Вже є акаунт? 
+              <a href="{% url 'login' %}" class="text-success fw-bold text-decoration-none">Увійти</a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

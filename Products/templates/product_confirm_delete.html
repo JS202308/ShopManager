@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Підтвердження видалення</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title mb-4">
+                        Ви дійсно хочете видалити товар<br>
+                        <strong>«{{ product.name }}»</strong> ?
+                    </h5>
+
+                    <p class="text-muted mb-4">
+                        Ця дія <strong>неможлива</strong> буде скасувати.<br>
+                        Також будуть видалені всі прикріплені фотографії.
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="d-grid gap-3 d-md-flex justify-content-md-end">
+                            <a href="{{ product.get_absolute_url }}" 
+                            class="btn btn-outline-secondary btn-lg px-5">
+                                Скасувати
+                            </a>
+                            <button type="submit" 
+                                    class="btn btn-danger btn-lg px-5">
+                                Видалити товар
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <a href="{% url 'index' %}" class="text-muted">← Повернутися до каталогу</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

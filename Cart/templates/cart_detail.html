@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Ваш кошик</h1>
+        {% if items %}
+            <span class="badge bg-primary fs-5 px-3 py-2">
+                {{ items|length }} товарів
+            </span>
+        {% endif %}
+    </div>
+
+    {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if items %}
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Товар</th>
+                                <th>Кількість</th>
+                                <th class="text-end pe-4">Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in items %}
+                                <tr>
+                                    <td class="ps-4 py-3">
+                                        <div class="d-flex align-items-center">
+                                            {% if item.product.images.first %}
+                                                <img src="{{ item.product.images.first.img.url }}" 
+                                                     alt="{{ item.product.name }}" 
+                                                     class="me-3 rounded" 
+                                                     style="width: 60px; height: 60px; object-fit: cover;">
+                                            {% endif %}
+                                            <div>
+                                                <h6 class="mb-0">
+                                                    <a href="{{ item.product.get_absolute_url }}" class="text-dark text-decoration-none">
+                                                        {{ item.product.name }}
+                                                    </a>
+                                                </h6>
+                                                {% if item.product.categories.first %}
+                                                    <small class="text-muted">{{ item.product.categories.first.name }}</small>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">{{ item.quantity }} шт.</td>
+                                    <td class="text-end pe-4">
+                                        <a href="{% url 'cart:remove_from_cart' item_id=item.id %}" 
+                                        class="btn btn-sm btn-outline-danger">
+                                            Видалити
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 text-end">
+            <a href="{% url 'checkout:checkout' %}" class="btn btn-success btn-lg px-5">
+                Оформити замовлення
+            </a>
+        </div>
+    {% else %}
+        <div class="card text-center border-0 shadow-sm py-5 my-5 bg-light rounded-4">
+            <div class="card-body">
+                <i class="bi bi-cart-x display-1 text-muted mb-4"></i>
+                <h3 class="text-muted mb-3">Ваш кошик порожній</h3>
+                <p class="lead text-muted mb-4">Додайте товари з каталогу, щоб продовжити</p>
+                <a href="{% url 'index' %}" class="btn btn-primary btn-lg px-5">
+                    Перейти до товарів
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container my-5">
+    <h1 class="mb-4">Оформлення замовлення</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        <div class="col-lg-5">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5>Ваші товари</h5>
+                </div>
+                <div class="card-body">
+                    {% for item in cart.cartitem_set.all %}
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>{{ item.product.name }}</span>
+                            <span>{{ item.quantity }} шт.</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5>Оберіть адресу доставки</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {% if addresses %}
+                            {% for address in addresses %}
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="radio" name="address" id="addr{{ address.id }}" value="{{ address.id }}" {% if forloop.first %}checked{% endif %}>
+                                    <label class="form-check-label" for="addr{{ address.id }}">
+                                        {{ address.city }}, {{ address.street }} {{ address.number }}
+                                        {% if address.default %}<span class="badge bg-success ms-2">За замовчуванням</span>{% endif %}
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="alert alert-warning">
+                                У вас ще немає адрес. 
+                                <a href="#">Додати нову адресу</a>
+                            </div>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn-success btn-lg mt-4 w-100">
+                            Підтвердити замовлення
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
